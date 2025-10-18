@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Den Haag — Chatbot Demo (Fake)</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Content Security Policy: tighten for your needs -->
+  <meta http-equiv="Content-Security-Policy"
+    content="
+      default-src 'self' https:;
+      connect-src 'self' https://eu-central-1.dl.watson-orchestrate.ibm.com https:;
+      img-src 'self' data: https:;
+      script-src 'self' 'unsafe-inline' https://eu-central-1.dl.watson-orchestrate.ibm.com;
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+      frame-src https://eu-central-1.dl.watson-orchestrate.ibm.com;
+    ">
+
+  <style>
+    :root {
+      --primary: #006b6b;
+      --accent: #00a79d;
+      --muted: #f3f7f6;
+      --text: #17202a;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color: var(--text);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    /* background image + overlay */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/c/ce/Den_Haag_Skyline_1.jpg') center/cover no-repeat;
+      opacity: 0.35;
+      z-index: 0;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.8));
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: min(1100px, 94%);
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 28px;
+      align-items: start;
+    }
+    .left {
+      padding: 28px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(10,20,30,0.06);
+    }
+    .right {
+      padding: 18px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(10,20,30,0.06);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .logo {
+      height: 54px;
+      width: 54px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    p.lead {
+      margin-top: 8px;
+      color: #35424a;
+    }
+
+    .features {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .feature {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--muted);
+    }
+
+    #root {
+      height: 520px;
+      border-radius: 10px;
+      border: 1px solid rgba(20,30,40,0.06);
+      overflow: hidden;
+    }
+
+    footer {
+      margin-top: 14px;
+      font-size: 13px;
+      color: #56606a;
+    }
+
+    @media (max-width: 980px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="hero">
+    <div class="container">
+      <section class="left">
+        <header>
+          <div class="logo">DH</div>
+          <div>
+            <h1>Den Haag — Chatbot Demo (fake site)</h1>
+            <p class="lead">Demo site mimicking the look & feel of gemeente den Haag with embedded IBM chatbot.</p>
+          </div>
+        </header>
+
+        <div class="features">
+          <div class="feature">
+            <strong>Local services</strong>
+            <div>Information about local services, events, & digital participation.</div>
+          </div>
+          <div class="feature">
+            <strong>Youth & Safety</strong>
+            <div>Sample content for demonstration purposes.</div>
+          </div>
+        </div>
+
+        <section style="margin-top:20px">
+          <h2 style="margin:0 0 10px 0">How to use</h2>
+          <ol>
+            <li>Open the chat on the right — the Watson Orchestrate embed attaches to <code>#root</code>.</li>
+            <li>Publish this file as <code>index.html</code> in your GitHub Pages repo for public sharing.</li>
+          </ol>
+        </section>
+
+        <footer>
+          This is a mock/demo site, not an official Den Haag website. Do not embed real secrets.
+        </footer>
+      </section>
+
+      <aside class="right">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <div>
+            <div style="font-weight:600">Chatbot</div>
+            <div style="font-size:13px;color:#55626c">IBM Watson Orchestrate (embedded demo)</div>
+          </div>
+          <div style="font-size:12px;color:#7a8a90">Status: demo</div>
+        </div>
+
+        <div id="root"></div>
+
+        <div style="margin-top:12px;font-size:13px;color:#475b62">
+          If the chat does not load, check console and confirm CSP allows the IBM host.
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ====== Chatbot snippet provided ====== -->
+  <script>
+    window.wxOConfiguration = {
+      orchestrationID: "20251009-1602-0878-90c5-a00019d24867_20251009-1603-1506-60d9-74e34fd65453",
+      hostURL: "https://eu-central-1.dl.watson-orchestrate.ibm.com",
+      rootElementID: "root",
+      chatOptions: {
+        agentId: "b64754a7-5379-430d-af3d-7d9caf42b262",
+        agentEnvironmentId: "52b2d825-e08c-44fe-81da-d682de0f0008",
+      }
+    };
+    setTimeout(function () {
+      const script = document.createElement('script');
+      script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+      script.addEventListener('load', function () {
+        wxoLoader.init();
+      });
+      document.head.appendChild(script);
+    }, 0);
+  </script>
+
+  <script>
+    (function(){
+      console.log('Demo page loaded. Watson host:', window.wxOConfiguration && window.wxOConfiguration.hostURL);
+    })();
+  </script>
+</body>
+</html>
